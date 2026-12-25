@@ -26,9 +26,10 @@ Patiala or Koramangala actually would?
 
 ## Plan
 
-- **25 Dec:** repo + script set (this commit)
-- **26 Dec:** generation pipeline, first 20 clips per model
-- **27 Dec:** blind A/B page live
+- **25 Dec:** repo + script set ✅
+- **26 Dec:** generation pipeline + blind A/B player + scorecard rubric ✅
+  (clips generate once the API key is in `.env`)
+- **27 Dec:** blind A/B page live with clips
 - **28 Dec:** scorecard + numbers/dates stress set, detailed feedback filed
 - **29 Dec:** results write-up + demo video
 - **30 Dec:** final submission
@@ -37,8 +38,15 @@ Patiala or Koramangala actually would?
 
 ```bash
 cp .env.example .env   # add your Sarvam API key — never commit it
-python scripts/generate.py --help
+python scripts/generate.py --dry-run     # validate, no key, no credits spent
+python scripts/generate.py --arm both    # 20 lines x 2 models
+python scripts/generate.py --arm both --stress   # + numbers/dates stress set
+python -m http.server 8000               # then open /player/ for blind A/B
 ```
+
+The latest model's id/speaker are read from `.env` config only
+(`SARVAM_LATEST_MODEL` / `SARVAM_LATEST_SPEAKER`) and are never committed.
+Scorecard rubric: `docs/scorecard.md`. Stress set: `data/stress.json`.
 
 The API key is read from the `SARVAM_API_KEY` environment variable only.
 No keys are committed to this repo; generated audio lands in `results/audio/`
