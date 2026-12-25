@@ -1,0 +1,4 @@
+.env
+results/audio/
+__pycache__/
+*.pyc
