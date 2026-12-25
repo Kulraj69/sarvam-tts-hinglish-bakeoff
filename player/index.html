@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does it sound like us? — Blind A/B</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+  .card{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}
+  button{padding:.6rem 1.1rem;border-radius:8px;border:1px solid #333;background:#111;color:#fff;cursor:pointer}
+  button.alt{background:#fff;color:#111}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+  .muted{color:#666;font-size:.92rem}
+  audio{width:100%}
+</style>
+</head>
+<body>
+<h1>Does it sound like us?</h1>
+<p>Blind A/B: Sarvam's latest TTS model vs the public Bulbul baseline, on
+20 real Hinglish telecaller lines. Labels are hidden and order is randomised
+per line. Pick the clip that sounds like a real agent.</p>
+<p class="muted" id="status">Loading manifest…</p>
+<div id="app"></div>
+<div class="card" id="summary" hidden></div>
+
+<script>
+// Manifest is produced by scripts/generate.py -> results/manifest.json
+// Audio paths in it are relative to results/. Serve repo root statically,
+// e.g.  python -m http.server 8000   then open /player/
+const DIMS = ["naturalness","code-switch","numbers"];
+let lines = [], idx = 0, votes = [], flip = [];
+
+async function load(){
+  try{
+    const r = await fetch("../results/manifest.json");
+    if(!r.ok) throw new Error(r.status);
+    lines = (await r.json()).lines;
+    flip = lines.map(()=>Math.random()<0.5); // true => latest is A
+    document.getElementById("status").textContent =
+      lines.length + " lines loaded. Vote on each; labels reveal at the end.";
+    render();
+  }catch(e){
+    document.getElementById("status").textContent =
+      "No clips yet — manifest not found. Run: python scripts/generate.py --arm both";
+    document.getElementById("app").innerHTML =
+      '<div class="card"><strong>Placeholder mode.</strong> ' +
+      'The player, randomised A/B order and scorecard are ready; ' +
+      'audio appears here once generation runs.</div>';
+  }
+}
+
+function render(){
+  const app = document.getElementById("app");
+  if(idx >= lines.length) return finish();
+  const l = lines[idx];
+  const a = flip[idx] ? l.latest : l.baseline;
+  const b = flip[idx] ? l.baseline : l.latest;
+  app.innerHTML = `
+    <div class="card">
+      <div class="muted">Line ${idx+1} / ${lines.length} · ${l.category||""}</div>
+      <p>“${l.text}”</p>
+      <p><strong>Clip A</strong></p><audio controls src="../results/${a}"></audio>
+      <p><strong>Clip B</strong></p><audio controls src="../results/${b}"></audio>
+      ${DIMS.map(d=>`<div class="row"><span style="min-width:110px">${d}</span>
+        <button class="alt" onclick="rate('${d}','A')">A better</button>
+        <button class="alt" onclick="rate('${d}','tie')">Tie</button>
+        <button class="alt" onclick="rate('${d}','B')">B better</button>
+        <span class="muted" id="r-${d}"></span></div>`).join("")}
+      <div class="row"><strong>Which sounds like a real agent?</strong>
+        <button onclick="choose('A')">A</button>
+        <button onclick="choose('B')">B</button></div>
+    </div>`;
+  votes[idx] = votes[idx] || {line_id:l.line_id, ratings:{}};
+}
+window.rate = (d,v)=>{ votes[idx].ratings[d]=v;
+  document.getElementById("r-"+d).textContent = "✓ "+v; };
+window.choose = (v)=>{ votes[idx].choice=v; idx++; render(); };
+
+function finish(){
+  document.getElementById("app").innerHTML = "";
+  let latestWins=0, baselineWins=0; const dimWins={};
+  votes.forEach((v,i)=>{
+    const latestIsA = flip[i];
+    if((v.choice==="A")===latestIsA) latestWins++; else baselineWins++;
+    DIMS.forEach(d=>{
+      dimWins[d]=dimWins[d]||{latest:0,baseline:0,tie:0};
+      const r=v.ratings[d]; if(!r) return;
+      if(r==="tie") dimWins[d].tie++;
+      else if((r==="A")===latestIsA) dimWins[d].latest++;
+      else dimWins[d].baseline++;
+    });
+  });
+  const s=document.getElementById("summary"); s.hidden=false;
+  s.innerHTML = `<h2>Reveal</h2>
+    <p>Forced choice: <strong>Sarvam's latest TTS ${latestWins}</strong> —
+       Bulbul baseline ${baselineWins} (of ${votes.length} lines)</p>
+    ${DIMS.map(d=>`<p>${d}: latest ${dimWins[d].latest} · baseline ${dimWins[d].baseline} · tie ${dimWins[d].tie}</p>`).join("")}
+    <button onclick="download()">Download votes JSON</button>`;
+}
+window.download = ()=>{
+  const blob=new Blob([JSON.stringify({votes,flip},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="blind-ab-votes.json"; a.click();
+};
+load();
+</script>
+</body>
+</html>
