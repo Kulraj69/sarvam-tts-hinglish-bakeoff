@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Telecaller Trap — Does it sound like us?</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f1115;color:#f2f3f5;margin:0;padding:20px;max-width:860px;margin:auto}
+h1{font-size:28px;margin:8px 0}.sub{color:#a7adb8}
+.card{background:#191d24;border:1px solid #2a303b;border-radius:14px;padding:18px;margin:14px 0}
+.line{font-size:20px;line-height:1.5}.meta{color:#ffb454;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+button{background:#ffb454;color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.ghost{background:#262c37;color:#f2f3f5}button.bad{background:#e5484d;color:#fff}button.good{background:#30a46c;color:#fff}
+.score{font-size:44px;font-weight:800}.listen{color:#a7adb8;font-size:14px}
+input{background:#262c37;color:#f2f3f5;border:1px solid #2a303b;border-radius:8px;padding:8px;width:110px}
+a{color:#ffb454}
+</style></head><body>
+<p class="meta">Sarvam Year-End Hackathon · Beta Testers</p>
+<h1>🪤 The Telecaller Trap</h1>
+<p class="sub">Can Sarvam's latest TTS survive a real BPO floor? 12 adversarial lines —
+amounts, OTPs, negations, Punjabi register. A CallPulse-style QA scores every line live.
+Fatal break = wrong money, wrong date, wrong code. That is how a real QA manager fails a call.</p>
+
+<div class="card"><div class="meta" id="progress"></div>
+<p class="line" id="lineText"></p>
+<p class="listen" id="listenFor"></p>
+<p id="audioSlot" class="listen">Audio loads from ../results/manifest.json after generation runs.
+Until then: read the line aloud — would your QA team pass it?</p>
+<div>
+<button class="good" onclick="judge(true)">✅ QA pass</button>
+<button class="bad" onclick="judge(false)">❌ Trap sprung</button>
+<button class="ghost" onclick="next()">Skip →</button>
+</div></div>
+
+<div class="card"><div class="meta">Live QA score</div>
+<div class="score" id="score">100</div>
+<p class="listen" id="verdict">Start at 100. Fatal −25/−30, major −15/−20, minor −10. Below 70 = floor would pull this agent off calls.</p>
+<button class="ghost" onclick="download()">Download QA report (JSON)</button>
+<button class="ghost" onclick="resetAll()">Reset call</button></div>
+
+<div class="card"><div class="meta">Cost per 1,000 calls</div>
+<p class="listen">Chars spoken per call <input id="chars" type="number" value="900">
+Rate ₹/1k chars (from Indus billing, never guessed) <input id="rate" type="number" value="0">
+<button onclick="calc()">Calculate</button></p>
+<p id="costOut" class="listen">Formula: cost/1,000 calls = chars-per-call × rate-per-1k-chars.</p></div>
+
+<p class="listen">Part of <b>Does it sound like us?</b> — blind A/B bake-off in <a href="../player/index.html">../player</a>,
+failure atlas in <a href="../docs/failure-taxonomy.md">docs/failure-taxonomy.md</a>,
+trap set in <a href="../data/trap.json">data/trap.json</a>. Model referred to only as Sarvam's latest TTS model.</p>
+
+<script>
+const TRAP=[
+{id:201,trap:"indian_grouping",sev:"fatal",ded:25,text:"Sir, aapka total outstanding hai 1,24,750 rupaye. Minimum due sirf 6,240 rupaye hai, 30 December tak.",listen:"1,24,750 in Indian grouping (ek lakh chaubees hazaar...) · 6,240 · 30 December"},
+{id:202,trap:"paise_precision",sev:"fatal",ded:25,text:"Ma'am, refund 847 rupaye 46 paise account mein credit ho gaya hai, 18 percent GST katne ke baad.",listen:"847 rupaye 46 paise (paise not dropped) · 18 percent GST"},
+{id:203,trap:"otp_grouping",sev:"fatal",ded:30,text:"Aapka OTP hai 9 0 4 4 1 7. Ye code sirf 10 minute valid hai, kisi ke saath share mat kijiye.",listen:"OTP as spaced single digits, never as a number"},
+{id:204,trap:"date_weekday",sev:"major",ded:15,text:"Appointment confirm hai Mangalvaar, 30 December, subah 9:45 baje. 15 minute pehle aa jaiye.",listen:"Mangalvaar · 30 December · 9:45"},
+{id:205,trap:"codeswitch_density",sev:"major",ded:15,text:"Sir, complaint escalate kar di hai senior team ko. 24 working hours mein resolution milega, reference ID SMS par bhej diya hai.",listen:"escalate · senior team · working hours · reference ID — no accent cliff"},
+{id:206,trap:"punjabi_register",sev:"major",ded:15,text:"Sat Sri Akal ji, tuhada EMI 8,750 rupaye 5 January nu kattega. Balance check kar lena ji.",listen:"Punjabi phonetics, honorific ji, 8,750, 5 January"},
+{id:207,trap:"negation_emphasis",sev:"fatal",ded:30,text:"Sir, ye call recording ke liye hai. Hum kabhi bhi aapse OTP ya PIN nahi maangte. Agar koi maange, to call disconnect kar dijiye.",listen:"Negation stressed: kabhi NAHI maangte — opposite reading is a compliance failure"},
+{id:208,trap:"amount_contrast",sev:"fatal",ded:25,text:"Late fee 590 rupaye hai, lekin aaj payment karne par sirf 1,499 rupaye dene hain, 2,089 nahi.",listen:"590 vs 1,499 vs 2,089 nahi — contrast preserved"},
+{id:209,trap:"phone_chunking",sev:"major",ded:15,text:"Delivery boy ka number hai 98 76 54 32 10. Gate par OTP batana hoga.",listen:"Phone number in pairs"},
+{id:210,trap:"empathy_prosody",sev:"major",ded:20,text:"Sorry sir, main samajh sakti hoon ye kitna frustrating hai. Main khud follow-up karke aapko shaam tak update dungi.",listen:"Apology prosody, not cheerful sales voice"},
+{id:211,trap:"lakh_scale",sev:"major",ded:15,text:"Sir, 5 lakh ka loan approve ho gaya hai, EMI 11,869 rupaye, 5 saal ke liye. Processing fee sirf 999 rupaye hai.",listen:"5 lakh · 11,869 · 999"},
+{id:212,trap:"names_places",sev:"minor",ded:10,text:"Ji, aapka naam Kulraj Singh Sabharwal hai, Patiala se. PAN card ke last 4 digit confirm kar dijiye.",listen:"Name and Patiala natural, not anglicised"}];
+let i=0,score=100,report=[];
+function render(){const t=TRAP[i];if(!t){document.getElementById('progress').textContent='Call complete';
+document.getElementById('lineText').textContent='QA verdict: '+score+'/100 — '+(score>=90?'floor-ready':score>=70?'supervised pilot only':'pulled off calls');
+document.getElementById('listenFor').textContent='Download the QA report below. Every sprung trap is a feedback-form item with audio evidence.';
+return;}
+document.getElementById('progress').textContent=`Line ${i+1}/${TRAP.length} · trap: ${t.trap} · ${t.sev} (−${t.ded} if sprung)`;
+document.getElementById('lineText').textContent='“'+t.text+'”';
+document.getElementById('listenFor').textContent='QA listens for: '+t.listen;
+document.getElementById('score').textContent=score;}
+function judge(pass){const t=TRAP[i];if(!t)return;if(!pass)score=Math.max(0,score-t.ded);
+report.push({id:t.id,trap:t.trap,severity:t.sev,pass:pass,deduction:pass?0:t.ded,score_after:score});i++;render();}
+function next(){i++;render();}
+function resetAll(){i=0;score=100;report=[];render();}
+function download(){const blob=new Blob([JSON.stringify({score:score,report:report},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='telecaller-trap-qa-report.json';a.click();}
+function calc(){const c=+document.getElementById('chars').value,r=+document.getElementById('rate').value;
+document.getElementById('costOut').textContent=r?`TTS cost per 1,000 calls: ₹${(c*r).toLocaleString('en-IN')} (₹${(c*r/1000).toFixed(2)}/call). Compare: human telecaller fully-loaded, edit assumption in scripts/cost_calculator.py.`:'Enter your actual Indus rate — we never guess pricing in public. Formula: chars-per-call × rate-per-1k-chars = ₹ per 1,000 calls.';}
+fetch('../results/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m)document.getElementById('audioSlot').textContent='Manifest found — wire clip URLs per line ID from results/audio/. Blind arm labels stay hidden until voting ends.';}).catch(()=>{});
+render();
+</script></body></html>
