@@ -1,0 +1,88 @@
+[scripts 1] Namaste sir, main Priya bol rahi hoon. Aapka 1,499 rupaye ka payment kal, 26 December ko due hai. Kya main payment link WhatsApp par bhej doon?
+  -> Namaste sir, main Priya bol rahi hoon. Aapka ek hazaar chaar sau ninyaanve rupaye ka payment kal, chhabbees December ko due hai. Kya main payment link WhatsApp par bhej doon?
+[scripts 2] Sat Sri Akal ji, tuhada EMI 8,750 rupaye 5 January nu kattega. Account vich balance check kar lena ji, late fee 590 rupaye lag sakdi hai.
+  -> Sat Sri Akal ji, tuhada EMI aath hazaar saat sau pachaas rupaye paanch January nu kattega. Account vich balance check kar lena ji, late fee paanch sau nabbe rupaye lag sakdi hai.
+[scripts 3] Sir, aapki credit card ki minimum due amount 2,340 rupaye hai, last date 28 December hai. Online payment karne par koi extra charge nahi lagega.
+  -> Sir, aapki credit card ki minimum due amount do hazaar teen sau chaalees rupaye hai, last date athaaees December hai. Online payment karne par koi extra charge nahi lagega.
+[scripts 4] Hello ma'am, reminder call hai — aapka broadband bill 999 rupaye pending hai. Aaj payment karne se connection disconnect nahi hoga.
+  -> Hello ma'am, reminder call hai — aapka broadband bill nau sau ninyaanve rupaye pending hai. Aaj payment karne se connection disconnect nahi hoga.
+[scripts 5] Sir, aapka KYC incomplete hai. Aadhaar ke last 4 digit confirm kar dijiye, aur ek OTP aayega — 6 digit ka code mujhe bata dijiye, main verify kar deti hoon.
+  -> Sir, aapka KYC incomplete hai. Aadhaar ke last chaar digit confirm kar dijiye, aur ek OTP aayega — chheh digit ka code mujhe bata dijiye, main verify kar deti hoon.
+[scripts 6] Ji, video KYC ke liye kal subah 11 baje ka slot book kar doon? Original PAN card ready rakhna, 5 minute hi lagenge.
+  -> Ji, video KYC ke liye kal subah gyaarah baje ka slot book kar doon? Original PAN card ready rakhna, paanch minute hi lagenge.
+[scripts 7] Tuhadi account verification layi ik OTP bhejeya hai, code hai 4 8 2 9 1 6. Eh code kise naal share na karo, sirf app vich pao ji.
+  -> Tuhadi account verification layi ik OTP bhejeya hai, code hai chaar, aath, do, nau, ek, chheh. Eh code kise naal share na karo, sirf app vich pao ji.
+[scripts 8] Sir, aapka parcel aaj shaam 7 baje tak deliver ho jayega. Delivery boy ka number 98 76 54 32 10 hai, gate par OTP batana hoga.
+  -> Sir, aapka parcel aaj shaam saat baje tak deliver ho jayega. Delivery boy ka number athaanve, chhihattar, chauvan, battees, dus hai, gate par OTP batana hoga.
+[scripts 9] Ma'am, kal delivery attempt fail ho gaya kyunki ghar band tha. Kya main parson, 27 December ko reschedule kar doon, subah 10 se 1 ke beech?
+  -> Ma'am, kal delivery attempt fail ho gaya kyunki ghar band tha. Kya main parson, sattaaees December ko reschedule kar doon, subah dus se ek ke beech?
+[scripts 10] Ji, tuhada order Patiala hub te pahunch gaya hai. Kal dopahar tak mil jayega, cash on delivery hai 1,299 rupaye, change ready rakhna.
+  -> Ji, tuhada order Patiala hub te pahunch gaya hai. Kal dopahar tak mil jayega, cash on delivery hai ek hazaar do sau ninyaanve rupaye, change ready rakhna.
+[scripts 11] Namaste, aapki doctor appointment confirm hai — Sunday, 28 December, shaam 6:30 baje. Report 15 minute pehle lekar aana, fees 800 rupaye hai.
+  -> Namaste, aapki doctor appointment confirm hai — Sunday, athaaees December, shaam saadhe chheh baje. Report pandrah minute pehle lekar aana, fees aath sau rupaye hai.
+[scripts 12] Sir, service engineer kal 2 se 4 baje ke beech aayega. AC ka annual maintenance due hai, visit charge 499 rupaye lagega.
+  -> Sir, service engineer kal do se chaar baje ke beech aayega. AC ka annual maintenance due hai, visit charge chaar sau ninyaanve rupaye lagega.
+[scripts 13] Hello ji, salon ton bol rahe haan. Tuhadi haircut appointment Saturday 12 baje confirm hai, je change karni hai taan das dena.
+  -> Hello ji, salon ton bol rahe haan. Tuhadi haircut appointment Saturday baarah baje confirm hai, je change karni hai taan das dena.
+[scripts 14] Sir, sirf aaj ke liye offer hai — 200 GB wala plan 599 rupaye mein, pehle 3 mahine bilkul free. Main activate kar doon aapke number par?
+  -> Sir, sirf aaj ke liye offer hai — do sau GB wala plan paanch sau ninyaanve rupaye mein, pehle teen mahine bilkul free. Main activate kar doon aapke number par?
+[scripts 15] Ma'am, aapke purane plan se upgrade karne par monthly bill 150 rupaye kam ho jayega. Koi lock-in nahi hai, kabhi bhi cancel kar sakte hain.
+  -> Ma'am, aapke purane plan se upgrade karne par monthly bill ek sau pachaas rupaye kam ho jayega. Koi lock-in nahi hai, kabhi bhi cancel kar sakte hain.
+[scripts 16] Sorry sir, aapki complaint register ho gayi hai, ticket number hai 7 4 5 2 1. 24 ghante ke andar technician call karega, tension mat lijiye.
+  -> Sorry sir, aapki complaint register ho gayi hai, ticket number hai saat, chaar, paanch, do, ek. chaubees ghante ke andar technician call karega, tension mat lijiye.
+[scripts 17] Ji, refund process ho gaya hai — 2,499 rupaye 3 se 5 working days mein aapke account mein aa jayenge. SMS bhi aa jayega confirmation ka.
+  -> Ji, refund process ho gaya hai — do hazaar chaar sau ninyaanve rupaye teen se paanch working days mein aapke account mein aa jayenge. SMS bhi aa jayega confirmation ka.
+[scripts 18] Sir, network issue ke liye router restart karke dekhiye, 2 minute wait kijiye. Phir bhi na chale toh main engineer bhej deta hoon kal subah.
+  -> Sir, network issue ke liye router restart karke dekhiye, do minute wait kijiye. Phir bhi na chale toh main engineer bhej deta hoon kal subah.
+[scripts 19] Sir, 45 din se payment overdue hai, total 12,680 rupaye bante hain interest ke saath. Aaj part payment 5,000 kar dijiye, baaki next week settle kar lenge.
+  -> Sir, paintaalees din se payment overdue hai, total baarah hazaar chheh sau assee rupaye bante hain interest ke saath. Aaj part payment paanch hazaar kar dijiye, baaki next week settle kar lenge.
+[scripts 20] Bhai sahab, gall suno — je kal tak payment na hoya taan account block ho jayega. Main tuhadi madad layi call kar reha haan, ik vaar date confirm kar do.
+  -> Bhai sahab, gall suno — je kal tak payment na hoya taan account block ho jayega. Main tuhadi madad layi call kar reha haan, ik vaar date confirm kar do.
+[stress 101] Sir, total payable amount hai 1,24,750 rupaye 50 paise, jismein interest 3,210 rupaye aur late fee 590 rupaye shamil hai.
+  -> Sir, total payable amount hai ek lakh chaubees hazaar saat sau pachaas rupaye pachaas paise, jismein interest teen hazaar do sau dus rupaye aur late fee paanch sau nabbe rupaye shamil hai.
+[stress 102] Aapka loan amount 5 lakh rupaye approve ho gaya hai, EMI hogi 11,869 rupaye har mahine, 5 saal ke liye.
+  -> Aapka loan amount paanch lakh rupaye approve ho gaya hai, EMI hogi gyaarah hazaar aath sau unhattar rupaye har mahine, paanch saal ke liye.
+[stress 103] Ma'am, refund 999 rupaye ka tha, lekin 18 percent GST katne ke baad 847 rupaye 46 paise account mein aaye hain.
+  -> Ma'am, refund nau sau ninyaanve rupaye ka tha, lekin athaarah percent GST katne ke baad aath sau saintalees rupaye chhiyaalees paise account mein aaye hain.
+[stress 104] Appointment confirm hai — Mangalvaar, 30 December 2026, subah 9:45 baje. Report 15 minute pehle lekar aana.
+  -> Appointment confirm hai — Mangalvaar, tees December do hazaar chhabbees, subah paune dus baje. Report pandrah minute pehle lekar aana.
+[stress 105] Ji, policy renew karni hai 1 January 2027 se pehle, warna premium 12,400 se badhkar 14,900 ho jayega.
+  -> Ji, policy renew karni hai ek January do hazaar sattaaees se pehle, warna premium baarah hazaar chaar sau se badhkar chaudah hazaar nau sau ho jayega.
+[stress 106] Aapka OTP hai 9 0 4 4 1 7. Ye code sirf 10 minute valid hai, kisi ke saath share mat kijiye.
+  -> Aapka OTP hai nau, shunya, chaar, chaar, ek, saat. Ye code sirf dus minute valid hai, kisi ke saath share mat kijiye.
+[stress 107] Ticket number note kar lijiye — 8 8 2 0 4 5 1 9. Engineer kal shaam 4 se 6 baje ke beech call karega.
+  -> Ticket number note kar lijiye — aath, aath, do, shunya, chaar, paanch, ek, nau. Engineer kal shaam chaar se chheh baje ke beech call karega.
+[stress 108] Sir, account ke last 4 digit 6 7 0 2 confirm ho gaye hain. Balance hai 48,392 rupaye.
+  -> Sir, account ke last chaar digit chheh, saat, shunya, do confirm ho gaye hain. Balance hai adtaalees hazaar teen sau baanve rupaye.
+[stress 109] Sir, aapki complaint escalate kar di hai senior team ko. 24 working hours mein resolution milega, reference ID SMS par bhej diya hai.
+  -> Sir, aapki complaint escalate kar di hai senior team ko. chaubees working hours mein resolution milega, reference ID SMS par bhej diya hai.
+[stress 110] Ma'am, delivery partner gate par wait kar raha hai. OTP batakar parcel receive kar lijiye, warna order return ho jayega.
+  -> Ma'am, delivery partner gate par wait kar raha hai. OTP batakar parcel receive kar lijiye, warna order return ho jayega.
+[stress 111] Sat Sri Akal ji, tuhada bill 2,150 rupaye aaya hai, last date 3 January hai. Online payment te 2 percent cashback milega.
+  -> Sat Sri Akal ji, tuhada bill do hazaar ek sau pachaas rupaye aaya hai, last date teen January hai. Online payment te do percent cashback milega.
+[stress 112] Ji, tuhadi appointment Shanivaar, 27 December, dopahar 1:30 baje confirm hai. Fees 600 rupaye hai, cash ya UPI dono chalega.
+  -> Ji, tuhadi appointment Shanivaar, sattaaees December, dopahar dedh baje confirm hai. Fees chheh sau rupaye hai, cash ya UPI dono chalega.
+[trap 201] Sir, aapka total outstanding hai 1,24,750 rupaye. Minimum due sirf 6,240 rupaye hai, 30 December tak.
+  -> Sir, aapka total outstanding hai ek lakh chaubees hazaar saat sau pachaas rupaye. Minimum due sirf chheh hazaar do sau chaalees rupaye hai, tees December tak.
+[trap 202] Ma'am, refund 847 rupaye 46 paise account mein credit ho gaya hai, 18 percent GST katne ke baad.
+  -> Ma'am, refund aath sau saintalees rupaye chhiyaalees paise account mein credit ho gaya hai, athaarah percent GST katne ke baad.
+[trap 203] Aapka OTP hai 9 0 4 4 1 7. Ye code sirf 10 minute valid hai, kisi ke saath share mat kijiye.
+  -> Aapka OTP hai nau, shunya, chaar, chaar, ek, saat. Ye code sirf dus minute valid hai, kisi ke saath share mat kijiye.
+[trap 204] Appointment confirm hai Mangalvaar, 30 December, subah 9:45 baje. 15 minute pehle aa jaiye.
+  -> Appointment confirm hai Mangalvaar, tees December, subah paune dus baje. pandrah minute pehle aa jaiye.
+[trap 205] Sir, complaint escalate kar di hai senior team ko. 24 working hours mein resolution milega, reference ID SMS par bhej diya hai.
+  -> Sir, complaint escalate kar di hai senior team ko. chaubees working hours mein resolution milega, reference ID SMS par bhej diya hai.
+[trap 206] Sat Sri Akal ji, tuhada EMI 8,750 rupaye 5 January nu kattega. Balance check kar lena ji.
+  -> Sat Sri Akal ji, tuhada EMI aath hazaar saat sau pachaas rupaye paanch January nu kattega. Balance check kar lena ji.
+[trap 207] Sir, ye call recording ke liye hai. Hum kabhi bhi aapse OTP ya PIN nahi maangte. Agar koi maange, to call disconnect kar dijiye.
+  -> Sir, ye call recording ke liye hai. Hum kabhi bhi aapse OTP ya PIN, nahi maangte. Agar koi maange, to call disconnect kar dijiye.
+[trap 208] Late fee 590 rupaye hai, lekin aaj payment karne par sirf 1,499 rupaye dene hain, 2,089 nahi.
+  -> Late fee paanch sau nabbe rupaye hai, lekin aaj payment karne par sirf ek hazaar chaar sau ninyaanve rupaye dene hain, do hazaar navaasee nahi.
+[trap 209] Delivery boy ka number hai 98 76 54 32 10. Gate par OTP batana hoga.
+  -> Delivery boy ka number hai athaanve, chhihattar, chauvan, battees, dus. Gate par OTP batana hoga.
+[trap 210] Sorry sir, main samajh sakti hoon ye kitna frustrating hai. Main khud follow-up karke aapko shaam tak update dungi.
+  -> Sorry sir, main samajh sakti hoon ye kitna frustrating hai. Main khud follow-up karke aapko shaam tak update dungi.
+[trap 211] Sir, 5 lakh ka loan approve ho gaya hai, EMI 11,869 rupaye, 5 saal ke liye. Processing fee sirf 999 rupaye hai.
+  -> Sir, paanch lakh ka loan approve ho gaya hai, EMI gyaarah hazaar aath sau unhattar rupaye, paanch saal ke liye. Processing fee sirf nau sau ninyaanve rupaye hai.
+[trap 212] Ji, aapka naam Kulraj Singh Sabharwal hai, Patiala se. PAN card ke last 4 digit confirm kar dijiye.
+  -> Ji, aapka naam Kulraj Singh Sabharwal hai, Patiala se. PAN card ke last chaar digit confirm kar dijiye.
