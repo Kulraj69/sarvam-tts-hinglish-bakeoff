@@ -33,6 +33,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from normalise import normalise  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ENDPOINT = "https://api.sarvam.ai/text-to-speech"
 MAX_CHARS = 2500  # REST limit per public docs
@@ -65,9 +68,10 @@ def language_for(line: dict) -> str:
     return line.get("language_code", "hi-IN")
 
 
-def build_payload(line: dict, cfg: dict, sample_rate: int) -> dict:
+def build_payload(line: dict, cfg: dict, sample_rate: int,
+                  use_normalise: bool = False) -> dict:
     return {
-        "text": line["text"],
+        "text": normalise(line["text"]) if use_normalise else line["text"],
         "language_code": language_for(line),
         "model": cfg["model"],
         "speaker": cfg["speaker"],
@@ -77,7 +81,8 @@ def build_payload(line: dict, cfg: dict, sample_rate: int) -> dict:
     }
 
 
-def validate(lines: list, arms: list, sample_rate: int) -> list:
+def validate(lines: list, arms: list, sample_rate: int,
+             use_normalise: bool = False) -> list:
     problems = []
     ids = [l.get("id") for l in lines]
     if len(ids) != len(set(ids)):
@@ -92,7 +97,7 @@ def validate(lines: list, arms: list, sample_rate: int) -> list:
     for arm in arms:
         cfg = arm_config(arm)
         for line in lines:
-            json.dumps(build_payload(line, cfg, sample_rate))
+            json.dumps(build_payload(line, cfg, sample_rate, use_normalise))
     return problems
 
 
@@ -121,6 +126,10 @@ def main() -> int:
     p.add_argument("--arm", choices=["baseline", "latest", "both"], default="both")
     p.add_argument("--scripts", default=str(ROOT / "data" / "scripts.json"))
     p.add_argument("--stress", action="store_true", help="also include data/stress.json")
+    p.add_argument("--trap", action="store_true",
+                   help="also include data/trap.json (Telecaller Trap lines)")
+    p.add_argument("--normalise", action="store_true",
+                   help="spoken-form text normalisation (docs/pronunciation-fixes.md)")
     p.add_argument("--limit", type=int, default=0, help="only first N lines (smoke test)")
     p.add_argument("--sample-rate", type=int, default=22050,
                    choices=[8000, 16000, 22050, 24000, 32000, 44100, 48000])
@@ -133,11 +142,13 @@ def main() -> int:
     lines = json.loads(pathlib.Path(args.scripts).read_text())["lines"]
     if args.stress:
         lines += json.loads((ROOT / "data" / "stress.json").read_text())["lines"]
+    if args.trap:
+        lines += json.loads((ROOT / "data" / "trap.json").read_text())["lines"]
     if args.limit:
         lines = lines[: args.limit]
     arms = ["baseline", "latest"] if args.arm == "both" else [args.arm]
 
-    problems = validate(lines, arms, args.sample_rate)
+    problems = validate(lines, arms, args.sample_rate, args.normalise)
     if problems:
         print("VALIDATION FAILED:")
         for x in problems:
@@ -155,7 +166,7 @@ def main() -> int:
             else:
                 label = "<from SARVAM_LATEST_MODEL>" if cfg["model"] else "<unset: set SARVAM_LATEST_MODEL>"
             print(f"  {arm}: model={label} speaker={'set' if cfg['speaker'] else 'UNSET'}")
-            sample = json.dumps(build_payload(lines[0], cfg, args.sample_rate))
+            sample = json.dumps(build_payload(lines[0], cfg, args.sample_rate, args.normalise), ensure_ascii=False)
             print(f"    sample payload: {sample[:220]}...")
         print("DRY RUN OK — no API calls made, no credits spent.")
         return 0
@@ -181,7 +192,7 @@ def main() -> int:
                 print(f"skip {arm} line {line['id']} (exists)")
                 continue
             audio, elapsed, req_id = synth(
-                build_payload(line, cfg, args.sample_rate), api_key)
+                build_payload(line, cfg, args.sample_rate, args.normalise), api_key)
             out.write_bytes(audio)
             latency.append({"arm": arm, "line_id": line["id"],
                             "category": line.get("category"),
